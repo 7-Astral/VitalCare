@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.rmit.ui.PrescriptionsController"
+            fitToWidth="true">
+
+    <content>
+        <VBox spacing="12" style="-fx-padding:16;">
+
+            <TitledPane fx:id="paneCreate" text="Create Prescription (Doctor)" expanded="true">
+                <content>
+                    <GridPane hgap="12" vgap="8" style="-fx-padding:12;">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="20"/>
+                            <ColumnConstraints percentWidth="30"/>
+                            <ColumnConstraints percentWidth="20"/>
+                            <ColumnConstraints percentWidth="30"/>
+                        </columnConstraints>
+
+                        <Label text="Resident ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="cRid" promptText="Rxxx" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Prescription ID:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <TextField fx:id="cPid" promptText="RX001" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                        <Label text="Doctor ID:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="cDoc" promptText="(defaults to you)" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Medicine:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="cMed" promptText="Paracetamol" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Dose:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                        <TextField fx:id="cDose" promptText="500mg" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                        <Label text="Time (HH:MM):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="cTime" promptText="08:00" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                        <Button text="Create" styleClass="primary" onAction="#onCreatePrescription"
+                                GridPane.rowIndex="4" GridPane.columnIndex="3" GridPane.halignment="RIGHT"/>
+                    </GridPane>
+                </content>
+            </TitledPane>
+
+            <TitledPane fx:id="paneUpdate" text="Update Prescription (Doctor)" expanded="false">
+                <content>
+                    <GridPane hgap="12" vgap="8" style="-fx-padding:12;">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="20"/>
+                            <ColumnConstraints percentWidth="30"/>
+                            <ColumnConstraints percentWidth="20"/>
+                            <ColumnConstraints percentWidth="30"/>
+                        </columnConstraints>
+
+                        <Label text="Resident ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="uRid" promptText="Rxxx" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Prescription ID:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <TextField fx:id="uPid" promptText="RX001" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                        <Label text="Doctor ID:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="uDoc" promptText="(defaults to you)" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Medicine:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="uMed" promptText="Ibuprofen" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Dose:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                        <TextField fx:id="uDose" promptText="200mg" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                        <Label text="Time (HH:MM):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="uTime" promptText="14:00" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                        <Button text="Add Medicine" onAction="#onUpdatePrescription"
+                                GridPane.rowIndex="4" GridPane.columnIndex="3" GridPane.halignment="RIGHT"/>
+                    </GridPane>
+                </content>
+            </TitledPane>
+
+            <TitledPane fx:id="paneAdmin" text="Administer Medicine (Nurse/Doctor)" expanded="false">
+                <content>
+                    <GridPane hgap="12" vgap="8" style="-fx-padding:12;">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="20"/>
+                            <ColumnConstraints percentWidth="30"/>
+                            <ColumnConstraints percentWidth="20"/>
+                            <ColumnConstraints percentWidth="30"/>
+                        </columnConstraints>
+
+                        <Label text="Resident ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="aRid" promptText="Rxxx" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Prescription ID:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <TextField fx:id="aPid" promptText="RX001" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                        <Label text="Medicine Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="aMed" promptText="Paracetamol" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Button text="Administer" onAction="#onAdminister"
+                                GridPane.rowIndex="2" GridPane.columnIndex="3" GridPane.halignment="RIGHT"/>
+                    </GridPane>
+                </content>
+            </TitledPane>
+
+        </VBox>
+    </content>
+</ScrollPane>

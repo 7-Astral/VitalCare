@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.rmit.ui.BedsController">
+    <top>
+        <HBox spacing="12" style="-fx-padding: 12;">
+            <Label text="Ward"/>
+            <ComboBox fx:id="cmbWard" prefWidth="140" onAction="#onWardChanged"/>
+            <Label text="Room"/>
+            <ComboBox fx:id="cmbRoom" prefWidth="160" onAction="#onRoomChanged"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Refresh" onAction="#refresh"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true">
+            <content>
+                <TilePane fx:id="tileBeds" hgap="12" vgap="12" style="-fx-padding: 12;">
+                </TilePane>
+            </content>
+        </ScrollPane>
+    </center>
+
+    <right>
+        <VBox spacing="10" style="-fx-padding: 14; -fx-background-color: #fafafa; -fx-min-width: 360;">
+            <Label text="Bed Details" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Separator/>
+            <GridPane hgap="8" vgap="6">
+                <Label text="Bed ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="lblBedId" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Ward:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="lblWard" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Room:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Label fx:id="lblRoom" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Status:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <Label fx:id="lblStatus" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Resident:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <Label fx:id="lblResident" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox fx:id="paneMove" spacing="8">
+                <TextField fx:id="txtMoveToBed" promptText="Target bedId (e.g., W1-R2-B1)" prefWidth="240"/>
+                <Button fx:id="btnMove" text="Move" onAction="#onMoveResident"/>
+            </HBox>
+
+            <Separator/>
+            <Label text="Prescriptions" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <TableView fx:id="tblMeds" prefHeight="160">
+                <columns>
+                    <TableColumn fx:id="colRxId" text="Rx ID" prefWidth="110"/>
+                    <TableColumn fx:id="colMed" text="Medicine" prefWidth="140"/>
+                    <TableColumn fx:id="colDose" text="Dose" prefWidth="100"/>
+                    <TableColumn fx:id="colTime" text="Time" prefWidth="90"/>
+                    <TableColumn fx:id="colActions" text="Actions" prefWidth="90"/>
+                </columns>
+            </TableView>
+
+            <TitledPane fx:id="paneAddRx" text="Add Prescription (Doctor)" expanded="false">
+                <content>
+                    <VBox spacing="8" style="-fx-padding: 8;">
+                        <HBox spacing="8">
+                            <TextField fx:id="txtRxId" promptText="Prescription ID" prefWidth="180"/>
+                            <TextField fx:id="txtDoctorId" promptText="Doctor ID (default current)" prefWidth="180"/>
+                        </HBox>
+                        <HBox spacing="8">
+                            <TextField fx:id="txtMedName" promptText="Medicine name" prefWidth="160"/>
+                            <TextField fx:id="txtDose" promptText="Dose e.g. 10mg" prefWidth="100"/>
+                            <TextField fx:id="txtTime" promptText="HH:MM" prefWidth="80"/>
+                            <Button text="Add Med" onAction="#onAddMedToNewRx"/>
+                        </HBox>
+                        <ListView fx:id="lstNewMeds" prefHeight="100"/>
+                        <Button text="Save Prescription" onAction="#onSavePrescription"/>
+                    </VBox>
+                </content>
+            </TitledPane>
+            <Separator/>
+
+            <Label text="Administration History" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <TableView fx:id="tblAdminHistory" prefHeight="220">
+                <columns>
+                    <TableColumn fx:id="colAdmWhen"  text="When"    prefWidth="150"/>
+                    <TableColumn fx:id="colAdmMed"   text="Medicine" prefWidth="140"/>
+                    <TableColumn fx:id="colAdmDose"  text="Dose"     prefWidth="100"/>
+                    <TableColumn fx:id="colAdmNurse" text="Nurse"    prefWidth="100"/>
+                    <TableColumn fx:id="colAdmNotes" text="Notes"    prefWidth="200"/>
+                </columns>
+                <placeholder><Label text="No administrations yet"/></placeholder>
+            </TableView>
+        </VBox>
+    </right>
+</BorderPane>

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.rmit.ui.ShiftController" spacing="10">
+
+    <TitledPane text="Allocate Shift (Manager)" expanded="true">
+        <content>
+            <GridPane hgap="10" vgap="6">
+                <padding><Insets topRightBottomLeft="10"/></padding>
+
+                <Label text="StaffID" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="stId" prefWidth="120" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label fx:id="errAllocStaff" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Date YYYY-MM-DD" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="date" prefWidth="140" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label fx:id="errAllocDate" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Start HH:MM" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="start" prefWidth="100" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label fx:id="errAllocStart" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="End HH:MM" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <TextField fx:id="end" prefWidth="100" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                <Label fx:id="errAllocEnd" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                <HBox spacing="10" GridPane.rowIndex="8" GridPane.columnIndex="1">
+                    <!-- Optional: ManagerID (leave empty to use logged-in manager) -->
+                    <TextField fx:id="mgr" promptText="ManagerID (optional)" prefWidth="160"/>
+                    <Button text="Allocate" onAction="#onAllocate"/>
+                </HBox>
+            </GridPane>
+        </content>
+    </TitledPane>
+
+
+    <TitledPane text="List Shifts">
+        <content>
+            <VBox spacing="8">
+                <padding><Insets topRightBottomLeft="10"/></padding>
+                <HBox spacing="10">
+                    <Label text="StaffID"/><TextField fx:id="listStaff" prefWidth="120"/>
+                    <Button text="List" onAction="#onList"/>
+                </HBox>
+                <TextArea fx:id="out" prefRowCount="10" wrapText="true"/>
+            </VBox>
+        </content>
+    </TitledPane>
+
+    <TitledPane text="Modify / Cancel / Swap" expanded="false">
+        <ScrollPane fitToWidth="true">
+        <content>
+            <VBox spacing="10">
+                <padding><Insets topRightBottomLeft="10"/></padding>
+
+                <TitledPane text="Modify (Manager)">
+                    <content>
+                        <GridPane hgap="10" vgap="6">
+                            <Label text="StaffID" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="msStaff" prefWidth="120" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                            <Label fx:id="errModStaff" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="Old Date" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="oldDate" prefWidth="120" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                            <Label fx:id="errOldDate" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                            <Label text="Old Start" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <TextField fx:id="oldStart" prefWidth="100" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                            <Label fx:id="errOldStart" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                            <Label text="Old End" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                            <TextField fx:id="oldEnd" prefWidth="100" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                            <Label fx:id="errOldEnd" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                            <Label text="New Date" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                            <TextField fx:id="newDate" prefWidth="120" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+                            <Label fx:id="errNewDate" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+
+                            <Label text="New Start" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+                            <TextField fx:id="newStart" prefWidth="100" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+                            <Label fx:id="errNewStart" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="11" GridPane.columnIndex="1"/>
+
+                            <Label text="New End" GridPane.rowIndex="12" GridPane.columnIndex="0"/>
+                            <TextField fx:id="newEnd" prefWidth="100" GridPane.rowIndex="12" GridPane.columnIndex="1"/>
+                            <Label fx:id="errNewEnd" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="13" GridPane.columnIndex="1"/>
+
+                            <HBox spacing="10" GridPane.rowIndex="14" GridPane.columnIndex="1">
+                                <TextField fx:id="msMgr" promptText="ManagerID (optional)" prefWidth="160"/>
+                                <Button text="Modify" onAction="#onModify"/>
+                                <Button text="Cancel" onAction="#onCancel"/>
+                            </HBox>
+                        </GridPane>
+                    </content>
+                </TitledPane>
+
+                <TitledPane text="Swap (Manager)">
+                    <content>
+                        <GridPane hgap="10" vgap="6">
+                            <Label text="ManagerID" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="swapMgr" promptText="(optional)" prefWidth="160" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Staff A" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="swapA" prefWidth="100" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                            <Label fx:id="errSwapA" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                            <Label text="A-Date" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <TextField fx:id="swapADate" prefWidth="110" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                            <Label fx:id="errSwapDateA" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                            <Label text="A-Start" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                            <TextField fx:id="swapAStart" prefWidth="100" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                            <Label fx:id="errSwapStartA" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                            <Label text="A-End" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                            <TextField fx:id="swapAEnd" prefWidth="100" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                            <Label fx:id="errSwapEndA" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+
+                            <Label text="Staff B" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+                            <TextField fx:id="swapB" prefWidth="100" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+                            <Label fx:id="errSwapB" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+
+                            <Label text="B-Date" GridPane.rowIndex="11" GridPane.columnIndex="0"/>
+                            <TextField fx:id="swapBDate" prefWidth="110" GridPane.rowIndex="11" GridPane.columnIndex="1"/>
+                            <Label fx:id="errSwapDateB" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="12" GridPane.columnIndex="1"/>
+
+                            <Label text="B-Start" GridPane.rowIndex="13" GridPane.columnIndex="0"/>
+                            <TextField fx:id="swapBStart" prefWidth="100" GridPane.rowIndex="13" GridPane.columnIndex="1"/>
+                            <Label fx:id="errSwapStartB" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="14" GridPane.columnIndex="1"/>
+
+                            <Label text="B-End" GridPane.rowIndex="15" GridPane.columnIndex="0"/>
+                            <TextField fx:id="swapBEnd" prefWidth="100" GridPane.rowIndex="15" GridPane.columnIndex="1"/>
+                            <Label fx:id="errSwapEndB" style="-fx-text-fill:#ef4444;" GridPane.rowIndex="16" GridPane.columnIndex="1"/>
+
+                            <HBox spacing="8" GridPane.rowIndex="17" GridPane.columnIndex="1">
+                                <Button text="Swap" onAction="#onSwap"/>
+                            </HBox>
+                        </GridPane>
+                    </content>
+                </TitledPane>
+            </VBox>
+        </content>
+        </ScrollPane>
+    </TitledPane>
+
+
+    <TitledPane text="Auto-Roster Week (2 nurse shifts + 1 doctor hour)">
+        <content>
+            <HBox spacing="10">
+                <padding><Insets topRightBottomLeft="10"/></padding>
+                <Label text="Week Start YYYY-MM-DD"/>
+                <TextField fx:id="weekStart" prefWidth="140"/>
+                <TextField fx:id="autoMgr" promptText="ManagerID (optional)" prefWidth="160"/>
+                <Button text="Auto-Roster" onAction="#onAutoRoster"/>
+            </HBox>
+        </content>
+    </TitledPane>
+
+</VBox>

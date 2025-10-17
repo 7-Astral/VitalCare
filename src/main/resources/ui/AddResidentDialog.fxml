@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.rmit.ui.AddResidentDialog" spacing="10">
+    <padding><Insets topRightBottomLeft="16"/></padding>
+    <Label text="Add Resident" styleClass="dialog-title"/>
+
+    <GridPane hgap="10" vgap="8">
+        <Label text="Resident ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="rid" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="rname" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Age:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="rage" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Gender (M/F):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="rgen" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Bed ID:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="bed" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Staff ID (adder):" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="adder" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="8" alignment="CENTER_RIGHT">
+        <Button text="Cancel" onAction="#onCancel"/>
+        <Button text="Add" styleClass="primary" onAction="#onAdd"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.rmit.ui.MainController" prefWidth="1200.0" prefHeight="780.0">
+    <left>
+        <VBox spacing="8" styleClass="sidebar">
+            <padding><Insets topRightBottomLeft="16"/></padding>
+            <Label text="CareHome Console" styleClass="sidebar-title"/>
+            <Separator/>
+            <Button fx:id="btnDashboard"     text="Dashboard"      onAction="#navDashboard"     styleClass="nav-btn"/>
+            <Button fx:id="btnStaff"         text="Staff"          onAction="#navStaff"         styleClass="nav-btn"/>
+            <Button fx:id="btnResidents"     text="Residents"      onAction="#navResidents"     styleClass="nav-btn"/>
+            <Button fx:id="btnBeds"          text="Beds"           onAction="#navBeds"          styleClass="nav-btn"/>
+            <Button fx:id="btnShifts"        text="Shifts"         onAction="#navShifts"        styleClass="nav-btn"/>
+            <Button fx:id="btnPrescriptions" text="Prescriptions"  onAction="#navPrescriptions" styleClass="nav-btn"/>
+            <Button fx:id="btnLogs"          text="Logs"           onAction="#navLogs"          styleClass="nav-btn"/>
+            <Pane VBox.vgrow="ALWAYS"/>
+            <Separator/>
+            <Button fx:id="btnCompliance"    text="Compliance Check" onAction="#onCompliance" styleClass="primary"/>
+            <Button fx:id="btnAutoRoster"    text="Auto-Roster Week" onAction="#onAutoRoster"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="content"/>
+    </center>
+
+    <top>
+        <ToolBar styleClass="app-toolbar">
+            <Label text="VitalCare — Hospital Operations" styleClass="app-title"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <MenuBar>
+                <menus>
+                    <Menu text="File">
+                        <items>
+                            <MenuItem text="Export JSON…" onAction="#exportJson"/>
+                            <MenuItem text="Import JSON…" fx:id="menuImport" onAction="#importJson"/>
+                        </items>
+                    </Menu>
+                </menus>
+            </MenuBar>
+            <Label fx:id="lblStatus" styleClass="status"/>
+        </ToolBar>
+    </top>
+</BorderPane>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.rmit.ui.ResidentsController" spacing="12">
+    <padding><Insets topRightBottomLeft="16"/></padding>
+
+    <HBox spacing="8">
+        <TextField fx:id="txtSearch" promptText="Search residents by name or ID…" HBox.hgrow="ALWAYS"/>
+        <Button text="Search" onAction="#onSearch"/>
+        <Button text="Add Resident" styleClass="primary" onAction="#onOpenAddDialog"/>
+
+    </HBox>
+
+    <TableView fx:id="tblResidents" prefHeight="520.0">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="120"/>
+            <TableColumn fx:id="colName" text="Name" prefWidth="240"/>
+            <TableColumn fx:id="colAge" text="Age" prefWidth="80"/>
+            <TableColumn fx:id="colGender" text="Gender" prefWidth="100"/>
+        </columns>
+        <placeholder><Label text="No residents."/></placeholder>
+    </TableView>
+
+    <HBox fx:id="paneMove" spacing="8" alignment="CENTER_RIGHT">
+        <Label fx:id="txtMoveBed1" text="Move to Bed:"/>
+        <TextField fx:id="txtMoveBed" promptText="W?-R?-B?" prefWidth="140"/>
+        <Label text="Nurse ID:"/>
+        <TextField fx:id="txtMover" promptText="N001" prefWidth="100"/>
+        <Button text="Move Selected" onAction="#onMoveSelected"/>
+        <Button text="Refresh" onAction="#onRefresh"/>
+        <HBox spacing="8" alignment="CENTER_RIGHT">
+            <Button fx:id="btnDischarge" text="Discharge" onAction="#dischargeSelectedResident"/>
+        </HBox>
+    </HBox>
+</VBox>

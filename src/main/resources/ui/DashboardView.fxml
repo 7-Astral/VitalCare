@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.rmit.ui.DashboardController"
+      spacing="20" alignment="TOP_CENTER">
+    <padding><Insets topRightBottomLeft="24"/></padding>
+
+    <Label text="🏥 CareHome Dashboard" style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="16" alignment="CENTER">
+        <VBox alignment="CENTER" styleClass="kpi-card">
+            <Label text="🛏️" style="-fx-font-size: 32px;"/>
+            <Label fx:id="lblOccupancy" text="0%" styleClass="kpi-value"/>
+            <Label text="Occupancy Rate" styleClass="kpi-label"/>
+            <Label fx:id="lblOccSub" text="0 / 0 occupied" styleClass="kpi-sub"/>
+        </VBox>
+
+        <VBox alignment="CENTER" styleClass="kpi-card">
+            <Label text="👩‍⚕️" style="-fx-font-size: 32px;"/>
+            <Label fx:id="lblNursesNow" text="0" styleClass="kpi-value"/>
+            <Label text="Nurses On Duty Now" styleClass="kpi-label"/>
+            <Label fx:id="lblNursesNowList" text="—" styleClass="kpi-sub"/>
+        </VBox>
+
+        <VBox alignment="CENTER" styleClass="kpi-card">
+            <Label text="🩺" style="-fx-font-size: 32px;"/>
+            <Label fx:id="lblDoctorToday" text="0" styleClass="kpi-value"/>
+            <Label text="Doctors Assigned Today" styleClass="kpi-label"/>
+            <Label fx:id="lblDoctorTodayList" text="—" styleClass="kpi-sub"/>
+        </VBox>
+
+        <VBox alignment="CENTER" styleClass="kpi-card">
+            <Label text="✅" style="-fx-font-size: 32px;"/>
+            <Label fx:id="lblCompliance" text="OK" styleClass="kpi-value"/>
+            <Label text="7-Day Compliance" styleClass="kpi-label"/>
+        </VBox>
+    </HBox>
+
+    <Separator prefWidth="1000"/>
+
+    <TitledPane text="7-Day Compliance Preview" expanded="true" maxWidth="1000">
+        <content>
+            <TableView fx:id="tblCompliance" prefHeight="360.0">
+                <columns>
+                    <TableColumn fx:id="colDay" text="Date" prefWidth="150"/>
+                    <TableColumn fx:id="colAM" text="Nurse 08–16" prefWidth="160"/>
+                    <TableColumn fx:id="colPM" text="Nurse 14–22" prefWidth="160"/>
+                    <TableColumn fx:id="colDoc" text="Doctor ≥1h" prefWidth="150"/>
+                    <TableColumn fx:id="colNote" text="Notes" prefWidth="360"/>
+                </columns>
+            </TableView>
+        </content>
+    </TitledPane>
+
+    <Button text="🔄 Refresh Dashboard" onAction="#refresh"
+            style="-fx-font-size: 16px; -fx-padding: 8 16 8 16;"/>
+</VBox>

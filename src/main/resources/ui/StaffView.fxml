@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.rmit.ui.StaffController" spacing="10">
+
+    <TitledPane text="Add Staff" expanded="true">
+        <content>
+            <GridPane hgap="10" vgap="8">
+                <padding><Insets topRightBottomLeft="10"/></padding>
+
+                <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtId" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Name:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtName" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="Username:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtUser" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Password:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <PasswordField fx:id="txtPass" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <Label text="Role:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbRole" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Button text="Add" onAction="#onAdd" GridPane.rowIndex="2" GridPane.columnIndex="3" />
+            </GridPane>
+        </content>
+    </TitledPane>
+
+    <TitledPane text="Change Password (Manager)">
+        <content>
+            <HBox spacing="10">
+                <padding><Insets topRightBottomLeft="10"/></padding>
+                <Label text="Staff ID:"/><TextField fx:id="txtTargetId"/>
+                <Label  text="New Pass:"/><PasswordField fx:id="txtNewPass"/>
+                <Label  text="Manager ID:"/><TextField fx:id="txtMgrId"/>
+                <Button text="Change" onAction="#onChangePass"/>
+            </HBox>
+        </content>
+    </TitledPane>
+
+    <TableView fx:id="tblStaff" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="120"/>
+            <TableColumn fx:id="colName" text="Name" prefWidth="220"/>
+            <TableColumn fx:id="colUser" text="Username" prefWidth="180"/>
+            <TableColumn fx:id="colRole" text="Role" prefWidth="120"/>
+        </columns>
+        <placeholder><Label text="No staff."/></placeholder>
+    </TableView>
+
+    <HBox alignment="CENTER_RIGHT" spacing="8">
+        <Button text="Refresh" onAction="#onRefresh"/>
+    </HBox>
+</VBox>

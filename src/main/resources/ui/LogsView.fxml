@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.rmit.ui.LogController" spacing="8">
+    <TableView fx:id="tblLogs" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colTs" text="Timestamp" prefWidth="240"/>
+            <TableColumn fx:id="colStaff" text="Staff ID" prefWidth="120"/>
+            <TableColumn fx:id="colAction" text="Action" prefWidth="700"/>
+        </columns>
+        <placeholder><Label text="No logs yet."/></placeholder>
+    </TableView>
+    <HBox alignment="CENTER_RIGHT" spacing="8">
+        <Button text="Refresh" onAction="#onRefresh"/>
+    </HBox>
+</VBox>
